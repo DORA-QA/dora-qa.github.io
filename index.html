@@ -71,6 +71,10 @@
   .finding p{margin:0;color:var(--ink)}
   .finding code{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
   .finding .tip{margin-top:4px;color:var(--ink-2);font-size:12.5px}
+  .shot{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 20px 50px -24px rgba(15,27,45,.35);overflow:hidden;max-height:560px}
+  .shot img{display:block;width:100%;height:auto}
+  .video{background:#0f1b2d;border-radius:var(--radius);overflow:hidden;box-shadow:0 20px 50px -24px rgba(15,27,45,.45);aspect-ratio:16/9}
+  .video video{display:block;width:100%;height:100%}
   .caption{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
   /* sections */
   section{padding:56px 0}
@@ -126,6 +130,7 @@
       <span>DORA QA</span>
     </a>
     <nav class="links">
+      <a class="hide-sm" href="#video"><span class="fr">Vidéo</span><span class="en">Video</span></a>
       <a class="hide-sm" href="#controles"><span class="fr">Contrôles</span><span class="en">Checks</span></a>
       <a class="hide-sm" href="#essayer"><span class="fr">Essayer</span><span class="en">Try it</span></a>
       <a class="hide-sm" href="https://github.com/DORA-QA/dora-register-quality-analyst">GitHub</a>
@@ -163,48 +168,31 @@
       </div>
 
       <div>
-        <div class="report" role="img" aria-label="Illustration d'un rapport DORA QA">
-          <div class="bar"><i></i><i></i><i></i><span>127.0.0.1 — DORA QA</span></div>
-          <div class="scores">
-            <div class="score"><b>92 %</b><small class="fr">Réglementaire</small><small class="en">Regulatory</small></div>
-            <div class="score"><b>81 %</b><small class="fr">Qualité</small><small class="en">Quality</small></div>
-            <div class="score"><b>88 %</b><small class="fr">Confiance</small><small class="en">Confidence</small></div>
-          </div>
-          <div>
-            <div class="finding">
-              <span class="sev b">BLOCKER</span>
-              <div>
-                <p class="fr">Un modèle déclaré dans le package est absent.</p>
-                <p class="en">A template declared in the package is missing.</p>
-                <code>B_05.02 · EBA reporting package</code>
-                <div class="tip fr">Conseil : ajoutez le fichier CSV du modèle, même vide, ou retirez-le de la liste des modèles déclarés.</div>
-                <div class="tip en">Tip: add the template's CSV file, even empty, or remove it from the declared templates.</div>
-              </div>
-            </div>
-            <div class="finding">
-              <span class="sev m">MAJOR</span>
-              <div>
-                <p class="fr">Valeur hors de la liste fermée de la taxonomie EBA 4.0.</p>
-                <p class="en">Value outside the EBA 4.0 taxonomy closed list.</p>
-                <code>B_02.02.0050 · <span class="fr">ligne</span><span class="en">row</span> 14</code>
-                <div class="tip fr">Conseil : choisissez le code exact de la liste fermée, sans libellé ajouté.</div>
-                <div class="tip en">Tip: use the exact closed-list code, with no label appended.</div>
-              </div>
-            </div>
-            <div class="finding">
-              <span class="sev i">INFO</span>
-              <div>
-                <p class="fr">Le montant total du prestataire est inférieur à la somme de ses accords.</p>
-                <p class="en">The provider's total amount is lower than the sum of its arrangements.</p>
-                <code>B_05.01.0100</code>
-              </div>
-            </div>
-          </div>
-        </div>
-        <p class="caption"><span class="fr">Illustration — données fictives</span><span class="en">Illustration — fictitious data</span></p>
+        <figure class="shot">
+          <img class="fr" src="rapport-fr.png" width="1000" height="1001" alt="Rapport DORA QA : verdict, synthèse en clair et constats prioritaires avec leurs conseils de correction">
+          <img class="en" src="rapport-en.png" width="1000" height="1001" alt="DORA QA report: verdict, plain-language summary and priority findings with fixing advice">
+        </figure>
+        <p class="caption"><span class="fr">Capture réelle de la version 1.0.2 — fichier d'exemple fictif</span><span class="en">Actual screenshot of version 1.0.2 — fictitious sample file</span></p>
       </div>
     </div>
   </div>
+
+
+  <section id="video" style="padding-top:16px">
+    <div class="wrap">
+      <h2><span class="fr">Du téléchargement au rapport en 1 min 20 s, hors ligne</span><span class="en">From download to report in 1 min 20 s, offline</span></h2>
+      <p class="sub">
+        <span class="fr">Windows, version hors ligne, fichier d'exemple fourni. Le réseau est coupé avant le dépôt du fichier, et le chrono compte le temps réel, même pendant les passages accélérés.</span>
+        <span class="en">Windows, offline edition, bundled sample file. The network is switched off before the file is dropped, and the timer counts real time, even during the sped-up parts. Captions are in French.</span>
+      </p>
+      <div class="video">
+        <video controls preload="none" playsinline poster="video-poster.jpg" width="1280" height="720">
+          <source src="dora-qa-demo.mp4" type="video/mp4">
+          <a href="dora-qa-demo.mp4"><span class="fr">Télécharger la vidéo (MP4, 1,6 Mo)</span><span class="en">Download the video (MP4, 1.6 MB)</span></a>
+        </video>
+      </div>
+    </div>
+  </section>
 
   <section class="dark">
     <div class="wrap">
