@@ -183,12 +183,16 @@
       <h2><span class="fr">Du téléchargement au rapport en 1 min 20 s, hors ligne</span><span class="en">From download to report in 1 min 20 s, offline</span></h2>
       <p class="sub">
         <span class="fr">Windows, version hors ligne, fichier d'exemple fourni. Le réseau est coupé avant le dépôt du fichier, et le chrono compte le temps réel, même pendant les passages accélérés.</span>
-        <span class="en">Windows, offline edition, bundled sample file. The network is switched off before the file is dropped, and the timer counts real time, even during the sped-up parts. Captions are in French.</span>
+        <span class="en">Windows, offline edition, bundled sample file. The network is switched off before the file is dropped, and the timer counts real time, even during the sped-up parts. Captions are in English; the tool's interface is shown in French.</span>
       </p>
       <div class="video">
-        <video controls preload="none" playsinline poster="video-poster.jpg" width="1280" height="720">
+        <video class="fr" controls preload="none" playsinline poster="video-poster.jpg" width="1280" height="720">
           <source src="dora-qa-demo.mp4" type="video/mp4">
-          <a href="dora-qa-demo.mp4"><span class="fr">Télécharger la vidéo (MP4, 1,6 Mo)</span><span class="en">Download the video (MP4, 1.6 MB)</span></a>
+          <a href="dora-qa-demo.mp4">Télécharger la vidéo (MP4, 1,6 Mo)</a>
+        </video>
+        <video class="en" controls preload="none" playsinline poster="video-poster-en.jpg" width="1280" height="720">
+          <source src="dora-qa-demo-en.mp4" type="video/mp4">
+          <a href="dora-qa-demo-en.mp4">Download the video (MP4, 1.6 MB)</a>
         </video>
       </div>
     </div>
@@ -311,6 +315,7 @@
       body.setAttribute('data-lang',l);
       document.documentElement.lang=l;
       btns.forEach(function(b){b.setAttribute('aria-pressed', String(b.dataset.set===l));});
+      document.querySelectorAll('video').forEach(function(v){ if(!v.classList.contains(l)) v.pause(); });
       document.title = l==='en' ? 'DORA QA — Local quality analysis of your DORA register of information'
                                 : "DORA QA — Analyse locale du registre d'information DORA";
     }
